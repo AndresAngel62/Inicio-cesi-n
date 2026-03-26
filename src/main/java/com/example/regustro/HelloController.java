@@ -13,12 +13,25 @@ import javafx.scene.control.TextField;
 public class HelloController {
 
     @FXML private TextField nombre;
-    @FXML private TextField contraseña;
+    @FXML private TextField contrasena;
 
     @FXML
     public void Comprovar(){
         nombre.setText(nombre.getText());
-        double con= Double.parseDouble(nombre.getText());
+        contrasena.setText(contrasena.getText());
+        if("admin".equals(nombre.getText()) && "admin123".equals(contrasena.getText())){
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("SegundaVista.fxml"));
+                Parent root = loader.load();
+                Stage stage = new Stage();
+                stage.setTitle("SegundaVista");
+                stage.setScene(new Scene(root));
+                stage.show();
+            }catch (IOException e){e.printStackTrace();}
+
+
+
+        }
 
 
 
